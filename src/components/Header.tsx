@@ -68,11 +68,11 @@ export default function Header() {
 
         <div className="flex items-center gap-4">
           <a
-            href="tel:+919603465372"
+            href="tel:+918142906600"
             className="hidden items-center gap-2 text-sm font-semibold text-brand-900 hover:text-brand-600 transition-colors sm:flex"
           >
             <Phone className="size-4 text-brand-600" />
-            <span>+91 9603465372</span>
+            <span>+91 8142906600</span>
           </a>
           <button
             onClick={open}
@@ -127,11 +127,11 @@ export default function Header() {
           </Link>
           <div className="flex flex-col gap-4 pt-2">
             <a
-              href="tel:+919603465372"
+              href="tel:+918142906600"
               className="flex items-center gap-2 text-base font-semibold text-brand-900 hover:text-brand-600 transition-colors"
             >
               <Phone className="size-5 text-brand-600" />
-              <span>+91 9603465372</span>
+              <span>+91 8142906600</span>
             </a>
             <button
               onClick={() => {

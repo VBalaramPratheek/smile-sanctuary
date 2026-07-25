@@ -176,29 +176,40 @@ function Index() {
                     Dr. V. Kiran Kumar
                   </h2>
                   <p className="mt-2 text-lg font-medium text-brand-600">
-                    Dental Surgeon, BDS
+                    Dental Surgeon & Implantologist, BDS
                   </p>
                 </div>
 
                 <p className="text-brand-900/70 leading-relaxed font-body text-base">
-                  Dr. Kiran Kumar is a highly dedicated and experienced dental surgeon committed to providing comprehensive, patient-centered care. With a focus on modern aesthetic transformations, dental implants, and laser procedures, he ensures every patient leaves with a confident, healthy smile.
+                  Dr. Kiran Kumar is a highly dedicated and experienced dental surgeon committed to
+                  providing comprehensive, patient-centered care. With a focus on modern aesthetic
+                  transformations, dental implants, and laser procedures, he ensures every patient
+                  leaves with a confident, healthy smile.
                 </p>
 
                 <div className="grid gap-4 sm:grid-cols-2 pt-2 border-t border-brand-900/5 text-sm">
                   <div className="flex gap-2.5 items-center">
-                    <span className="grid size-6 place-items-center rounded-lg bg-brand-50 text-brand-600 font-bold text-xs">✓</span>
+                    <span className="grid size-6 place-items-center rounded-lg bg-brand-50 text-brand-600 font-bold text-xs">
+                      ✓
+                    </span>
                     <span className="text-brand-900/80 font-medium">Advanced Implants</span>
                   </div>
                   <div className="flex gap-2.5 items-center">
-                    <span className="grid size-6 place-items-center rounded-lg bg-brand-50 text-brand-600 font-bold text-xs">✓</span>
+                    <span className="grid size-6 place-items-center rounded-lg bg-brand-50 text-brand-600 font-bold text-xs">
+                      ✓
+                    </span>
                     <span className="text-brand-900/80 font-medium">Laser Procedures</span>
                   </div>
                   <div className="flex gap-2.5 items-center">
-                    <span className="grid size-6 place-items-center rounded-lg bg-brand-50 text-brand-600 font-bold text-xs">✓</span>
+                    <span className="grid size-6 place-items-center rounded-lg bg-brand-50 text-brand-600 font-bold text-xs">
+                      ✓
+                    </span>
                     <span className="text-brand-900/80 font-medium">Aesthetic Smile Design</span>
                   </div>
                   <div className="flex gap-2.5 items-center">
-                    <span className="grid size-6 place-items-center rounded-lg bg-brand-50 text-brand-600 font-bold text-xs">✓</span>
+                    <span className="grid size-6 place-items-center rounded-lg bg-brand-50 text-brand-600 font-bold text-xs">
+                      ✓
+                    </span>
                     <span className="text-brand-900/80 font-medium">Gentle Patient Care</span>
                   </div>
                 </div>
@@ -237,6 +248,23 @@ function Index() {
                   <div className="absolute -bottom-2 -right-2 size-24 rounded-full bg-brand-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl pointer-events-none" />
                 </article>
               ))}
+            </div>
+
+            {/* Schemes Section */}
+            <div className="mx-auto max-w-3xl mt-12 px-6">
+              <div className="rounded-3xl border border-brand-100 bg-white p-8 shadow-soft text-center space-y-2">
+                <span className="inline-block rounded-full bg-emerald-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wide text-emerald-600">
+                  Government Schemes Accepted
+                </span>
+                <h3 className="font-heading text-2xl font-bold text-brand-900">
+                  EHS & ESI Schemes Available
+                </h3>
+                <p className="text-sm text-brand-900/60 max-w-xl mx-auto">
+                  We accept Employees Health Scheme (EHS) and Employee State Insurance (ESI) scheme
+                  cards. Contact our clinic desk for details on covered dental procedures and
+                  treatments.
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -280,14 +308,20 @@ function Index() {
                   </div>
                   <div>
                     <h4 className="font-heading font-bold text-brand-900">Call Us</h4>
-                    <p className="mt-1 text-sm text-brand-900/60 leading-relaxed">
+                    <div className="mt-1 text-sm text-brand-900/60 leading-relaxed space-y-1">
+                      <a
+                        href="tel:+918142906600"
+                        className="block font-bold text-brand-600 hover:underline"
+                      >
+                        +91 8142906600
+                      </a>
                       <a
                         href="tel:+919603465372"
-                        className="block font-bold text-brand-600 hover:underline"
+                        className="block text-brand-900/70 hover:underline"
                       >
                         +91 9603465372
                       </a>
-                    </p>
+                    </div>
                   </div>
                 </div>
 

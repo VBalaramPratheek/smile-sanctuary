@@ -78,14 +78,20 @@ function ContactPage() {
                   </div>
                   <div>
                     <h4 className="font-heading font-bold text-brand-900">Call Us</h4>
-                    <p className="mt-1 text-sm text-brand-900/60 leading-relaxed">
+                    <div className="mt-1 text-sm text-brand-900/60 leading-relaxed space-y-1">
+                      <a
+                        href="tel:+918142906600"
+                        className="block font-bold text-brand-600 hover:underline"
+                      >
+                        +91 8142906600
+                      </a>
                       <a
                         href="tel:+919603465372"
-                        className="block font-bold text-brand-600 hover:underline"
+                        className="block text-brand-900/70 hover:underline"
                       >
                         +91 9603465372
                       </a>
-                    </p>
+                    </div>
                   </div>
                 </div>
 
@@ -155,10 +161,10 @@ function ContactPage() {
               Book Appointment
             </button>
             <a
-              href="tel:+919603465372"
+              href="tel:+918142906600"
               className="inline-flex items-center gap-2 rounded-full border border-brand-900/10 bg-white px-8 py-4 font-bold text-brand-900 hover:bg-brand-50 transition-all"
             >
-              <span>Call: +91 9603465372</span>
+              <span>Call: +91 8142906600</span>
             </a>
           </div>
         </div>

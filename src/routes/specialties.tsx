@@ -116,6 +116,25 @@ function SpecialtiesPage() {
         </div>
       </section>
 
+      {/* Schemes Section */}
+      <section className="py-12 border-t border-brand-900/5 bg-brand-50/20">
+        <div className="mx-auto max-w-3xl px-6">
+          <div className="rounded-3xl border border-brand-100 bg-white p-8 shadow-soft text-center space-y-2">
+            <span className="inline-block rounded-full bg-emerald-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wide text-emerald-600">
+              Government Schemes Accepted
+            </span>
+            <h3 className="font-heading text-2xl font-bold text-brand-900">
+              EHS & ESI Schemes Available
+            </h3>
+            <p className="text-sm text-brand-900/60 max-w-xl mx-auto">
+              We accept Employees Health Scheme (EHS) and Employee State Insurance (ESI) scheme
+              cards. Contact our clinic desk for details on covered dental procedures and
+              treatments.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Call to Action Section */}
       <section className="py-16 border-t border-brand-900/5 bg-brand-50/30">
         <div className="mx-auto max-w-5xl px-6 text-center">
@@ -134,11 +153,11 @@ function SpecialtiesPage() {
               Book Appointment
             </button>
             <a
-              href="tel:+919603465372"
+              href="tel:+918142906600"
               className="inline-flex items-center gap-2 rounded-full border border-brand-900/10 bg-white px-8 py-4 font-bold text-brand-900 hover:bg-brand-50 transition-all"
             >
               <Clock className="size-4 text-brand-600" />
-              <span>Call: +91 9603465372</span>
+              <span>Call: +91 8142906600</span>
             </a>
           </div>
         </div>
