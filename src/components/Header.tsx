@@ -53,13 +53,15 @@ export default function Header() {
             Chief Clinician
           </Link>
           <Link
-            to="/specialties"
+            to="/"
+            hash="services"
             className="text-brand-900/70 transition-colors hover:text-brand-600 data-[status=active]:text-brand-900 data-[status=active]:font-semibold"
           >
             Specialties
           </Link>
           <Link
-            to="/contact"
+            to="/"
+            hash="contact"
             className="text-brand-900/70 transition-colors hover:text-brand-600 data-[status=active]:text-brand-900 data-[status=active]:font-semibold"
           >
             Contact Us
@@ -112,14 +114,16 @@ export default function Header() {
             Chief Clinician
           </Link>
           <Link
-            to="/specialties"
+            to="/"
+            hash="services"
             onClick={closeMenu}
             className="text-base font-semibold text-brand-900/80 hover:text-brand-600 transition-colors py-2 border-b border-brand-900/5"
           >
             Specialties
           </Link>
           <Link
-            to="/contact"
+            to="/"
+            hash="contact"
             onClick={closeMenu}
             className="text-base font-semibold text-brand-900/80 hover:text-brand-600 transition-colors py-2 border-b border-brand-900/5"
           >

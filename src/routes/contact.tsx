@@ -118,10 +118,10 @@ function ContactPage() {
                   </div>
                   <div>
                     <h4 className="font-heading font-bold text-brand-900">Working Hours</h4>
-                    <p className="mt-1 text-sm text-brand-900/60 leading-relaxed">
-                      Mon - Sat:- 9:30 am - 8:30 pm
+                    <p className="mt-1 text-sm text-brand-900/60 leading-relaxed font-body">
+                      <span className="font-medium text-amber-600">Mon - Sat: 9:30 am - 8:30 pm</span>
                       <br />
-                      Sunday - Holiday
+                      <span className="font-medium text-amber-600">Sunday: Holiday</span>
                     </p>
                   </div>
                 </div>

@@ -49,7 +49,8 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/specialties"
+                  to="/"
+                  hash="services"
                   className="text-sm text-slate-400 hover:text-white transition-colors"
                 >
                   Specialties
@@ -57,7 +58,8 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/contact"
+                  to="/"
+                  hash="contact"
                   className="text-sm text-slate-400 hover:text-white transition-colors"
                 >
                   Contact Us
