@@ -30,8 +30,29 @@ export function AppointmentModalProvider({ children }: { children: React.ReactNo
     setIsOpen(false);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const appointment = {
+      id: Date.now().toString(),
+      fullName: formData.get("fullName") as string,
+      mobileNumber: formData.get("mobileNumber") as string,
+      villageTown: formData.get("villageTown") as string,
+      email: (formData.get("email") as string) || "",
+      preferredDate: formData.get("preferredDate") as string,
+      preferredTimeSlot: formData.get("preferredTimeSlot") as string,
+      createdAt: new Date().toISOString(),
+    };
+
+    try {
+      const existing = localStorage.getItem("appointments");
+      const appointments = existing ? JSON.parse(existing) : [];
+      appointments.push(appointment);
+      localStorage.setItem("appointments", JSON.stringify(appointments));
+    } catch (err) {
+      console.error("Failed to save appointment to localStorage", err);
+    }
+
     setSubmitted(true);
   };
 
@@ -95,6 +116,7 @@ export function AppointmentModalProvider({ children }: { children: React.ReactNo
                     </span>
                     <input
                       type="text"
+                      name="fullName"
                       required
                       placeholder="Your full name"
                       className="w-full rounded-xl border-none bg-brand-50/60 p-4 text-base outline-none ring-1 ring-brand-900/5 transition-shadow focus:ring-brand-600/40"
@@ -106,6 +128,7 @@ export function AppointmentModalProvider({ children }: { children: React.ReactNo
                     </span>
                     <input
                       type="tel"
+                      name="mobileNumber"
                       required
                       placeholder="10-digit mobile number"
                       className="w-full rounded-xl border-none bg-brand-50/60 p-4 text-base outline-none ring-1 ring-brand-900/5 transition-shadow focus:ring-brand-600/40"
@@ -117,6 +140,7 @@ export function AppointmentModalProvider({ children }: { children: React.ReactNo
                     </span>
                     <input
                       type="text"
+                      name="villageTown"
                       required
                       placeholder="Enter your village or town name"
                       className="w-full rounded-xl border-none bg-brand-50/60 p-4 text-base outline-none ring-1 ring-brand-900/5 transition-shadow focus:ring-brand-600/40"
@@ -128,6 +152,7 @@ export function AppointmentModalProvider({ children }: { children: React.ReactNo
                     </span>
                     <input
                       type="email"
+                      name="email"
                       placeholder="name@example.com"
                       className="w-full rounded-xl border-none bg-brand-50/60 p-4 text-base outline-none ring-1 ring-brand-900/5 transition-shadow focus:ring-brand-600/40"
                     />
@@ -138,6 +163,7 @@ export function AppointmentModalProvider({ children }: { children: React.ReactNo
                     </span>
                     <input
                       type="date"
+                      name="preferredDate"
                       required
                       className="w-full rounded-xl border-none bg-brand-50/60 p-4 text-base outline-none ring-1 ring-brand-900/5 transition-shadow focus:ring-brand-600/40"
                     />
@@ -147,6 +173,7 @@ export function AppointmentModalProvider({ children }: { children: React.ReactNo
                       Preferred Time Slot
                     </span>
                     <select
+                      name="preferredTimeSlot"
                       required
                       className="w-full rounded-xl border-none bg-brand-50/60 p-4 text-base outline-none ring-1 ring-brand-900/5 transition-shadow focus:ring-brand-600/40 bg-white"
                     >

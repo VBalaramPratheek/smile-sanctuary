@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useAppointmentModal } from "./AppointmentModal";
 import { Phone, Menu, X } from "lucide-react";
 import { useState } from "react";
@@ -23,6 +23,7 @@ function ToothIcon({ className = "size-5" }: { className?: string }) {
 export default function Header() {
   const { open } = useAppointmentModal();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -30,7 +31,21 @@ export default function Header() {
     <nav className="sticky top-0 z-50 border-b border-brand-900/5 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link to="/" className="flex items-center gap-2" onClick={closeMenu}>
-          <div className="flex size-8 items-center justify-center rounded-lg bg-brand-600 text-white">
+          <div
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              const password = window.prompt("Enter Admin Password:");
+              if (password === "my@page") {
+                sessionStorage.setItem("isAdminAuthenticated", "true");
+                navigate({ to: "/admin" });
+              } else if (password !== null) {
+                alert("Incorrect password.");
+              }
+            }}
+            className="flex size-8 items-center justify-center rounded-lg bg-brand-600 text-white cursor-pointer hover:bg-brand-700 transition-colors"
+            title="Admin Login"
+          >
             <ToothIcon className="size-5" />
           </div>
           <span className="font-heading text-xl font-bold tracking-tight">Keerthi Dental Care</span>
