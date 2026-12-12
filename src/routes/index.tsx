@@ -1,10 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useAppointmentModal } from "../components/AppointmentModal";
-import { MapPin, Phone, Mail, Clock, Zap, ShieldCheck, Calendar, Smile, ExternalLink, Send, Map, Sparkles, Activity, Heart, Layers, Shield, Moon } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Zap, ShieldCheck, Calendar, ExternalLink, Send, Map } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import drKiranImg from "../assets/dr-kiran.jpeg";
 import drKiImg from "../assets/dr-ki.jpeg";
+import {
+  CashlessSchemesSection,
+  SpecializedServicesSection,
+  TechnologyAndCbctSection,
+} from "../components/SpecialtiesContent";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,64 +29,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-const services = [
-  {
-    title: "Dental Implants",
-    desc: "State-of-the-art permanent teeth replacements with biocompatible titanium implants.",
-    icon: Sparkles,
-  },
-  {
-    title: "Clear Orthodontics",
-    desc: "Discreet, comfortable orthodontic alignment with custom-made clear aligners.",
-    icon: Smile,
-  },
-  {
-    title: "Root Canal Therapy",
-    desc: "Microscope-assisted endodontics to save damaged teeth and eliminate dental pain.",
-    icon: Activity,
-  },
-  {
-    title: "Cosmetic & Veneers",
-    desc: "Handcrafted porcelain veneers and custom teeth whitening for stunning aesthetics.",
-    icon: Sparkles,
-  },
-  {
-    title: "Pediatric Dentistry",
-    desc: "Gentle, stress-free dental care designed specifically to keep young smiles healthy.",
-    icon: Heart,
-  },
-  {
-    title: "Oral & Maxillofacial Surgery",
-    desc: "Advanced surgical care including wisdom tooth extractions and reconstructive surgery.",
-    icon: Layers,
-  },
-  {
-    title: "Periodontics & Gum Care",
-    desc: "Advanced therapy for gum disease, tissue grafting, and bone regeneration.",
-    icon: Shield,
-  },
-  {
-    title: "Prosthodontics",
-    desc: "Custom crowns, bridges, and full-mouth rehabilitations to restore bite and beauty.",
-    icon: Layers,
-  },
-  {
-    title: "Preventive Dentistry",
-    desc: "Regular cleanings, sealants, and comprehensive exams to protect long-term oral health.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Laser Dentistry",
-    desc: "Minimally invasive, virtually painless soft-tissue procedures using state-of-the-art dental lasers.",
-    icon: Zap,
-  },
-  {
-    title: "Sedation Dentistry",
-    desc: "Safe, controlled sedation options to ensure a relaxed and anxiety-free treatment experience.",
-    icon: Moon,
-  },
-];
 
 function Index() {
   const { open } = useAppointmentModal();
@@ -125,8 +72,18 @@ function Index() {
                   clinical precision.
                 </p>
 
+                {/* Highlighted exclusive banner */}
+                <div className="mx-auto mt-7 max-w-2xl rounded-2xl border border-amber-400/40 bg-gradient-to-r from-brand-600/90 via-brand-500/85 to-amber-500/85 px-5 py-3 text-white shadow-lg backdrop-blur-md">
+                  <p className="font-heading text-sm font-extrabold tracking-wide uppercase md:text-base">
+                    Only Dental Hospital in Machilipatnam
+                  </p>
+                  <p className="mt-0.5 text-xs font-medium text-white/95 md:text-sm">
+                    Equipped with CBCT 3D Scan • OPG • Intraoral Scanner • Laser Facilities
+                  </p>
+                </div>
+
                 {/* Translucent visual badges */}
-                <div className="mt-8 flex flex-wrap justify-center gap-3">
+                <div className="mt-5 flex flex-wrap justify-center gap-3">
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 px-4 py-2 text-xs font-semibold text-white/90 backdrop-blur-sm">
                     <ShieldCheck className="size-3.5 text-orange-400" />
                     Precision Implants
@@ -245,80 +202,10 @@ function Index() {
 
         {/* Services (Specialties) */}
         <section id="services" className="py-24 bg-brand-50/10">
-          <div className="mx-auto max-w-7xl px-6">
-            <div className="mx-auto max-w-3xl text-center mb-16">
-              <h2 className="font-heading text-3xl font-bold tracking-tight lg:text-4xl text-brand-900">
-                Full-Spectrum Oral Health
-              </h2>
-              <p className="mt-4 text-lg text-brand-900/60 leading-relaxed">
-                Specialized departments led by industry-leading consultants using the latest
-                intra-oral technology.
-              </p>
-            </div>
-
-            <div className="mx-auto max-w-6xl grid gap-6 sm:grid-cols-2">
-              {services.map((s, index) => {
-                const IconComponent = s.icon;
-                return (
-                  <article
-                    key={s.title}
-                    className={`group relative overflow-hidden rounded-2xl bg-white/70 backdrop-blur-sm p-6 md:p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:bg-white hover:border-brand-500/20 border border-brand-900/5 flex gap-5 items-start ${index === services.length - 1 ? 'sm:col-span-2 sm:w-[calc(50%-12px)] justify-self-center' : ''
-                      }`}
-                    style={{ animationDelay: `${index * 50}ms` }}
-                  >
-                    {/* Icon Badge */}
-                    <div className="flex-shrink-0 grid size-12 place-items-center rounded-xl bg-brand-50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white transition-all duration-300 shadow-sm">
-                      <IconComponent className="size-5" />
-                    </div>
-
-                    {/* Card Content */}
-                    <div className="flex-1">
-                      <h3 className="font-heading text-lg font-bold text-brand-900 group-hover:text-brand-600 transition-colors duration-300">
-                        {s.title}
-                      </h3>
-                      <p className="text-sm text-brand-900/60 leading-relaxed font-body mt-1.5">
-                        {s.desc}
-                      </p>
-                    </div>
-
-                    {/* Subtle decorative hover glow */}
-                    <div className="absolute -bottom-4 -right-4 size-24 rounded-full bg-brand-500/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl pointer-events-none" />
-                  </article>
-                );
-              })}
-            </div>
-
-            {/* Schemes Section */}
-            <div className="mx-auto max-w-3xl mt-16 px-6">
-              <div className="relative overflow-hidden rounded-3xl border border-emerald-500/15 bg-gradient-to-br from-emerald-50/60 via-teal-50/20 to-emerald-50/40 p-8 md:p-10 shadow-soft text-center space-y-4">
-                {/* Ambient glows inside card */}
-                <div className="absolute -right-10 -bottom-10 size-24 rounded-full bg-emerald-500/5 blur-xl pointer-events-none" />
-                <div className="absolute -left-10 -top-10 size-24 rounded-full bg-teal-500/5 blur-xl pointer-events-none" />
-
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 border border-emerald-200/50">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Government Schemes Accepted
-                </span>
-
-                <h3 className="font-heading text-2xl font-extrabold tracking-tight text-emerald-950 md:text-3xl">
-                  EHS & ESI Schemes Available
-                </h3>
-
-                <p className="text-sm md:text-base text-emerald-900/70 max-w-xl mx-auto leading-relaxed">
-                  We accept Employees Health Scheme (EHS) and Employee State Insurance (ESI) scheme
-                  cards. Contact our clinic desk for details on covered dental procedures and treatments.
-                </p>
-
-                <div className="flex flex-wrap justify-center gap-3 pt-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600/90 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-emerald-600/10 hover:bg-emerald-600 transition-colors">
-                    EHS (Employees Health Scheme)
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600/90 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-emerald-600/10 hover:bg-emerald-600 transition-colors">
-                    ESI (Employee State Insurance)
-                  </span>
-                </div>
-              </div>
-            </div>
+          <div className="mx-auto max-w-7xl px-6 space-y-20">
+            <TechnologyAndCbctSection />
+            <SpecializedServicesSection />
+            <CashlessSchemesSection />
           </div>
         </section>
 
