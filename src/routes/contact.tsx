@@ -65,7 +65,7 @@ function ContactPage() {
                     <p className="mt-1 text-sm text-brand-900/60 leading-relaxed">
                       D.No 10/84, Balaramunipet,
                       <br />
-                      Challarastha Centre,
+                      next to Challarastha Center, near Sai Baba Temple,
                       <br />
                       Machilipatnam, AP-521001
                     </p>

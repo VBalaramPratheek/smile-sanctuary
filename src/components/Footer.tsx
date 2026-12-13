@@ -107,7 +107,7 @@ export default function Footer() {
                 <span className="text-sm text-slate-400 leading-relaxed">
                   D.No 10/84, Balaramunipet,
                   <br />
-                  Challarastha Centre,
+                  next to Challarastha Center, near Sai Baba Temple,
                   <br />
                   Machilipatnam, AP-521001
                 </span>

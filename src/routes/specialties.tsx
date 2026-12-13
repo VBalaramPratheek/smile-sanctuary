@@ -111,7 +111,7 @@ function SpecialtiesPage() {
               <p className="text-white/85 leading-relaxed text-sm md:text-base">
                 Visit us at{" "}
                 <span className="font-semibold text-white">
-                  10/84 Balaramunipet, Challarastha Centre, near Sai Baba Temple, Machilipatnam
+                  D.No 10/84, Balaramunipet, next to Challarastha Center, near Sai Baba Temple, Machilipatnam, AP-521001
                 </span>{" "}
                 or call/WhatsApp us to book your consultation.
               </p>
