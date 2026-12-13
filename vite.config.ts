@@ -4,8 +4,28 @@
 //     componentTagger (dev-only), VITE_* env injection, @ path alias, React/TanStack dedupe,
 //     error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+import path from "node:path";
+import type { Plugin, PluginOption, ResolvedConfig } from "vite";
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/tanstack/vite";
+
+/** Normalizes `config.root` with native OS separators for `@lovable.dev/mcp-js` on Windows. */
+function windowsSafeMcpPlugin(): PluginOption {
+  const plugin = mcpPlugin() as Plugin;
+  const originalConfigResolved = plugin.configResolved;
+  if (typeof originalConfigResolved === "function") {
+    plugin.configResolved = function (config: ResolvedConfig) {
+      const patchedConfig = new Proxy(config, {
+        get(target, prop, receiver) {
+          if (prop === "root") return path.resolve(target.root);
+          return Reflect.get(target, prop, receiver);
+        },
+      });
+      return originalConfigResolved.call(this, patchedConfig);
+    };
+  }
+  return plugin;
+}
 
 export default defineConfig({
   tanstackStart: {
@@ -14,6 +34,6 @@ export default defineConfig({
     server: { entry: "server" },
   },
   vite: {
-    plugins: [mcpPlugin()],
+    plugins: [windowsSafeMcpPlugin()],
   },
 });
